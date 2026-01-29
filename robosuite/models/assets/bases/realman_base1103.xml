@@ -1,0 +1,28 @@
+<mujoco model="realman_base1103">
+    <asset>
+        <mesh name="rm1103_base_link" file="meshes/realman_base/base_link.STL"/>
+        <mesh name="rm1103_l1"        file="meshes/realman_base/l1.STL"/>
+        <mesh name="rm1103_l2"        file="meshes/realman_base/l2.STL"/>
+    </asset>
+
+    <worldbody>
+        <body name="realman_base1103" pos="0 0 0">
+            <inertial mass="8.753" diaginertia="0.20513 0.20257 0.3547" pos="0 0 0.3907"/>
+
+            <geom name="base_link_vis" type="mesh" mesh="rm1103_base_link"
+                  contype="0" conaffinity="0" group="1" rgba="0.79216 0.81961 0.93333 1"/>
+
+            <body name="l1" pos="0 0.125 1.102">
+                <geom name="l1_vis" type="mesh" mesh="rm1103_l1"
+                      contype="0" conaffinity="0" group="1" rgba="1 1 1 1"/>
+            </body>
+
+            <body name="l2" pos="0 -0.125 1.102">
+                <geom name="l2_vis" type="mesh" mesh="rm1103_l2"
+                      contype="0" conaffinity="0" group="1" rgba="1 1 1 1"/>
+            </body>
+        </body>
+    </worldbody>
+</mujoco>
+
+

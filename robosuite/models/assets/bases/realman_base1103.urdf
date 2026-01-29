@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="realman_base1103">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-5.2081E-06 -8.0737E-07 0.3907"
+        rpy="0 0 0" />
+      <mass
+        value="8.753" />
+      <inertia
+        ixx="0.20513"
+        ixy="5.0669E-10"
+        ixz="2.5862E-08"
+        iyy="0.20257"
+        iyz="9.4898E-09"
+        izz="0.3547" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://realman_base1103/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://realman_base1103/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="l1">
+    <inertial>
+      <origin
+        xyz="3.15696505586521E-16 1.33226762955019E-15 0.0005"
+        rpy="0 0 0" />
+      <mass
+        value="7.85398163397449E-07" />
+      <inertia
+        ixx="1.14537232162128E-13"
+        ixy="0"
+        ixz="-5.84818340168617E-46"
+        iyy="1.14537232162128E-13"
+        iyz="3.79439225013445E-46"
+        izz="9.81747704246811E-14" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://realman_base1103/meshes/l1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://realman_base1103/meshes/l1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="l1"
+    type="fixed">
+    <origin
+      xyz="0 0.125 1.102"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="l1" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="l2">
+    <inertial>
+      <origin
+        xyz="3.15696505586521E-16 -1.33226762955019E-15 0.000500000000000028"
+        rpy="0 0 0" />
+      <mass
+        value="7.85398163397449E-07" />
+      <inertia
+        ixx="1.14537232162128E-13"
+        ixy="0"
+        ixz="-5.8481834016861E-46"
+        iyy="1.14537232162128E-13"
+        iyz="3.79439225013457E-46"
+        izz="9.81747704246811E-14" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://realman_base1103/meshes/l2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://realman_base1103/meshes/l2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="l2"
+    type="fixed">
+    <origin
+      xyz="0 -0.125 1.102"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="l2" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>

@@ -1,0 +1,41 @@
+<mujoco model="realman_base">
+    <!-- 1) 资源：把下列 STL 拷贝到 meshes/realman_base/ -->
+    <asset>
+        <mesh name="rm_base_link" file="meshes/realman_base/base_link.STL"/>
+        <mesh name="rm_l1"        file="meshes/realman_base/l1.STL"/>
+        <mesh name="rm_l2"        file="meshes/realman_base/l2.STL"/>
+    </asset>
+
+    <worldbody>
+        <!-- 2) 整个基座根 body，固定在世界坐标系 -->
+        <body name="realman_base" pos="0 0 0">
+            <!-- 可选：根据 URDF base_link 的惯量，做个近似（只放对角项） -->
+            <!-- URDF: mass=8.7530405, ixx=0.2051255, iyy=0.2025678, izz=0.3546997, inertial origin z=0.390696 -->
+            <inertial mass="8.7530405" diaginertia="0.2051255 0.2025678 0.3546997" pos="0 0 0.390696"/>
+
+            <!-- 3) 基座可视 / 碰撞（通常只做可视，碰撞可按需另外加简化几何） -->
+            <geom name="base_link_vis" type="mesh" mesh="rm_base_link"
+                  contype="0" conaffinity="0" group="1" rgba="0.8 0.82 0.93 1"/>
+
+            <!-- 4) 两个支撑（l1 / l2），按 URDF joint origin 相对 base_link 的位姿摆放。
+                   URDF:
+                   - l1: xyz="0 0.125 1.102", rpy="-1.5708 0 0"
+                   - l2: xyz="0 -0.125 1.102", rpy=" 1.5708 0 0"
+                   这里先省略旋转（如需严格对齐，可在 body 上加 quat），通常用于作为安装位置信息足够。 -->
+
+            <body name="l1" pos="0 0.125 1.102">
+                <geom name="l1_vis" type="mesh" mesh="rm_l1"
+                      contype="0" conaffinity="0" group="1" rgba="1 1 1 1"/>
+                <!-- 供双臂安装的对接位（右臂），可作为 robot base 对齐的定位 site -->
+                <site name="mount_right" pos="0 0 0" size="0.02" type="sphere" rgba="0 1 0 1"/>
+            </body>
+
+            <body name="l2" pos="0 -0.125 1.102">
+                <geom name="l2_vis" type="mesh" mesh="rm_l2"
+                      contype="0" conaffinity="0" group="1" rgba="1 1 1 1"/>
+                <!-- 供双臂安装的对接位（左臂） -->
+                <site name="mount_left" pos="0 0 0" size="0.02" type="sphere" rgba="1 0 0 1"/>
+            </body>
+        </body>
+    </worldbody>
+</mujoco>

@@ -1,0 +1,186 @@
+<?xml version="1.0" ?>
+<mujoco model="realman_dual_rm75">
+  <compiler angle="radian"/>
+
+  <asset>
+    <!-- Base meshes (paths are relative to this file location) -->
+    <mesh name="rm_base_link" file="../../bases/meshes/realman_base/base_link.STL"/>
+    <mesh name="rm_l1"        file="../../bases/meshes/realman_base/l1.STL"/>
+    <mesh name="rm_l2"        file="../../bases/meshes/realman_base/l2.STL"/>
+
+    <!-- RM75 robot meshes (shared by left/right) -->
+    <material name="white" specular="0.5" shininess="0.25" rgba="1 1 1 1"/>
+    <mesh name="base_link" file="meshes/base_link.STL"/>
+    <mesh name="Link1" file="meshes/link1.STL"/>
+    <mesh name="Link2" file="meshes/link2.STL"/>
+    <mesh name="Link3" file="meshes/link3.STL"/>
+    <mesh name="Link4" file="meshes/link4.STL"/>
+    <mesh name="Link5" file="meshes/link5.STL"/>
+    <mesh name="Link6" file="meshes/link6.STL"/>
+    <mesh name="Link7" file="meshes/link7_6f.STL"/>
+  </asset>
+
+  <actuator>
+    <!-- Left arm actuators -->
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="left_joint1" name="left_torq_j1"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="left_joint2" name="left_torq_j2"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="left_joint3" name="left_torq_j3"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="left_joint4" name="left_torq_j4"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="left_joint5" name="left_torq_j5"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="left_joint6" name="left_torq_j6"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="left_joint7" name="left_torq_j7"/>
+
+    <!-- Right arm actuators -->
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="right_joint1" name="right_torq_j1"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="right_joint2" name="right_torq_j2"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="right_joint3" name="right_torq_j3"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="right_joint4" name="right_torq_j4"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="right_joint5" name="right_torq_j5"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="right_joint6" name="right_torq_j6"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="right_joint7" name="right_torq_j7"/>
+  </actuator>
+
+  <worldbody>
+    <!-- Base at world origin -->
+    <body name="realman_base" pos="0.3 -0.2 0.490696" quat = "-0.7071 -0.7071 0.7071 0.7071">
+      <!-- Inertial from URDF base_link -->
+      <inertial pos="0 0 0.3907" mass="8.753" diaginertia="0.20513 0.20257 0.3547"/>
+      <!-- Base visual -->
+      <geom name="base_link_vis" type="mesh" mesh="rm_base_link" contype="0" conaffinity="0" group="1" rgba="0.79216 0.81961 0.93333 1"/>
+
+      <!-- Right shoulder mount (URDF: xyz=0 -0.125 1.102, rpy=+1.5708 0 0) - NOW FIRST -->
+      <body name="l2" pos="-0.  0.61  1.163" quat="0.5 0.5 0.5 0.5  ">
+        <geom name="l2_vis" type="mesh" mesh="rm_l2" contype="0" conaffinity="0" group="1" rgba="1 1 1 1"/>
+
+        <!-- RIGHT RM75 -->
+        <body name="right_base" pos="0 0 0">
+          <!-- base_link -->
+          <body name="right_base_link" pos="0 0 -0.13">
+            <inertial pos="0.00043296 3.5291e-05 0.059942" mass="0.84105" diaginertia="0.0017261 0.0017099 0.00090402"/>
+            <geom mesh="base_link" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+            <!-- Link1 (joint1) -->
+            <body name="right_Link1" pos="0 0 0.2405" quat="0.7071054825 -0.7071080799 0 0">
+              <inertial pos="-2.1376e-07 0.025186 -0.021108" mass="0.59356" diaginertia="0.0012661 0.00056135 0.0011817"/>
+              <joint name="right_joint1" axis="0 -1 0" limited="true" range="-3.107 3.107" damping="0.2" frictionloss="0.02"/>
+              <geom mesh="Link1" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+              <!-- Link2 (joint2) -->
+              <body name="right_Link2" pos="0 0 0" quat="0.7071054825 0.7071080799 0 0">
+                <inertial pos="4.1111e-07 0.011078 0.076129" mass="0.43285" diaginertia="0.0012584 0.0012225 0.00031747"/>
+                <joint name="right_joint2" axis="0 1 0" limited="true" range="-2.269 2.269" damping="0.2" frictionloss="0.02"/>
+                <geom mesh="Link2" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                <!-- Link3 (joint3) -->
+                <body name="right_Link3" pos="0 0 0.256" quat="0.7071054825 -0.7071080799 0 0">
+                  <inertial pos="-4.7932e-07 0.027347 -0.023544" mass="0.43132" diaginertia="0.00079433 0.00031507 0.00073037"/>
+                  <joint name="right_joint3" axis="0 -1 0" limited="true" range="-3.107 3.107" damping="0.2" frictionloss="0.02"/>
+                  <geom mesh="Link3" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                  <!-- Link4 (joint4) -->
+                  <body name="right_Link4" pos="0 0 0" quat="0.7071054825 0.7071080799 0 0">
+                    <inertial pos="5.0444e-06 0.010569 0.059593" mass="0.28963" diaginertia="0.00063737 0.00061418 0.00015648"/>
+                    <joint name="right_joint4" axis="0 1 0" limited="true" range="-2.356 2.356" damping="0.2" frictionloss="0.02"/>
+                    <geom mesh="Link4" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                    <!-- Link5 (joint5) -->
+                    <body name="right_Link5" pos="0 0 0.21" quat="0.7071054825 -0.7071080799 0 0">
+                      <inertial pos="1.1466e-06 0.021541 -0.018041" mass="0.23941" diaginertia="0.00028594 0.00011989 0.00026273"/>
+                      <joint name="right_joint5" axis="0 -1 0" limited="true" range="-3.107 3.107" damping="0.2" frictionloss="0.02"/>
+                      <geom mesh="Link5" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                      <!-- Link6 (joint6) -->
+                      <body name="right_Link6" pos="0 0 0" quat="0.7071054825 0.7071080799 0 0">
+                        <inertial pos="4.5754e-06 0.0073681 0.059382" mass="0.21879" diaginertia="0.00035053 0.00033447 0.00010492"/>
+                        <joint name="right_joint6" axis="0 1 0" limited="true" range="-2.234 2.234" damping="0.1" frictionloss="0.01"/>
+                        <geom mesh="Link6" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                        <!-- Link7 (joint7) -->
+                        <body name="right_Link7" pos="0 0 0.1725" quat="1 0 0 0">
+                          <inertial pos="0.00032231 -0.0001782 -0.028676" mass="0.14433" diaginertia="3.6119e-05 3.4626e-05 6.1463e-05"/>
+                          <joint name="right_joint7" axis="0 0 1" limited="true" range="-6.283 6.283" damping="0.1" frictionloss="0.01"/>
+                          <geom mesh="Link7" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+                          <body name="right_hand" pos="0 0 0" quat="0 0 0 1">
+                            <site name="right_center" pos="0 0 0" size="0.01" rgba="0 1 0 1"/>
+                          </body>
+                        </body>
+
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- Left shoulder mount (URDF: xyz=0 0.125 1.102, rpy=-1.5708 0 0) - NOW SECOND -->
+      <body name="l1" pos=" -0.5  0.61  1.163" quat="-0.5 0.5 0.5 -0.5">
+        <geom name="l1_vis" type="mesh" mesh="rm_l1" contype="0" conaffinity="0" group="1" rgba="1 1 1 1"/>
+
+        <!-- LEFT RM75 -->
+        <body name="left_base" pos="0 0 0" quat = "1 0 0 0 ">
+          <!-- base_link -->
+          <body name="left_base_link" pos="0 0 -0.13">
+            <inertial pos="0.00043296 3.5291e-05 0.059942" mass="0.84105" diaginertia="0.0017261 0.0017099 0.00090402"/>
+            <geom mesh="base_link" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+            <!-- Link1 (joint1): xyz=0 0 0.2405, rpy=-1.5708 0 0 -->
+            <body name="left_Link1" pos="0 0 0.2405" quat="0.7071054825 -0.7071080799 0 0">
+              <inertial pos="-2.1376e-07 0.025186 -0.021108" mass="0.59356" diaginertia="0.0012661 0.00056135 0.0011817"/>
+              <joint name="left_joint1" axis="0 -1 0" limited="true" range="-3.107 3.107" damping="0.2" frictionloss="0.02"/>
+              <geom mesh="Link1" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+              <!-- Link2 (joint2): rpy=+1.5708 0 0 -->
+              <body name="left_Link2" pos="0 0 0" quat="0.7071054825 0.7071080799 0 0">
+                <inertial pos="4.1111e-07 0.011078 0.076129" mass="0.43285" diaginertia="0.0012584 0.0012225 0.00031747"/>
+                <joint name="left_joint2" axis="0 1 0" limited="true" range="-2.269 2.269" damping="0.2" frictionloss="0.02"/>
+                <geom mesh="Link2" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                <!-- Link3 (joint3): rpy=-1.5708 0 0, xyz=0 0 0.256 -->
+                <body name="left_Link3" pos="0 0 0.256" quat="0.7071054825 -0.7071080799 0 0">
+                  <inertial pos="-4.7932e-07 0.027347 -0.023544" mass="0.43132" diaginertia="0.00079433 0.00031507 0.00073037"/>
+                  <joint name="left_joint3" axis="0 -1 0" limited="true" range="-3.107 3.107" damping="0.2" frictionloss="0.02"/>
+                  <geom mesh="Link3" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                  <!-- Link4 (joint4): rpy=+1.5708 0 0 -->
+                  <body name="left_Link4" pos="0 0 0" quat="0.7071054825 0.7071080799 0 0">
+                    <inertial pos="5.0444e-06 0.010569 0.059593" mass="0.28963" diaginertia="0.00063737 0.00061418 0.00015648"/>
+                    <joint name="left_joint4" axis="0 1 0" limited="true" range="-2.356 2.356" damping="0.2" frictionloss="0.02"/>
+                    <geom mesh="Link4" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                    <!-- Link5 (joint5): rpy=-1.5708 0 0, xyz=0 0 0.21 -->
+                    <body name="left_Link5" pos="0 0 0.21" quat="0.7071054825 -0.7071080799 0 0">
+                      <inertial pos="1.1466e-06 0.021541 -0.018041" mass="0.23941" diaginertia="0.00028594 0.00011989 0.00026273"/>
+                      <joint name="left_joint5" axis="0 -1 0" limited="true" range="-3.107 3.107" damping="0.2" frictionloss="0.02"/>
+                      <geom mesh="Link5" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                      <!-- Link6 (joint6): rpy=+1.5708 0 0 -->
+                      <body name="left_Link6" pos="0 0 0" quat="0.7071054825 0.7071080799 0 0">
+                        <inertial pos="4.5754e-06 0.0073681 0.059382" mass="0.21879" diaginertia="0.00035053 0.00033447 0.00010492"/>
+                        <joint name="left_joint6" axis="0 1 0" limited="true" range="-2.234 2.234" damping="0.1" frictionloss="0.01"/>
+                        <geom mesh="Link6" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                        <!-- Link7 (joint7): xyz=0 0 0.1725 -->
+                        <body name="left_Link7" pos="0 0 0.1725" quat="1 0 0 0">
+                          <inertial pos="0.00032231 -0.0001782 -0.028676" mass="0.14433" diaginertia="3.6119e-05 3.4626e-05 6.1463e-05"/>
+                          <joint name="left_joint7" axis="0 0 1" limited="true" range="-6.283 6.283" damping="0.1" frictionloss="0.01"/>
+                          <geom mesh="Link7" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+                          <body name="left_hand" pos="0 0 0" quat="0 0 0 1">
+                            <site name="left_center" pos="0 0 0" size="0.01" rgba="0 1 0 1"/>
+                          </body>
+                        </body>
+
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

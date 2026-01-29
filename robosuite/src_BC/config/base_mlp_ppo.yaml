@@ -1,0 +1,82 @@
+actor_name: ${actor.name}
+
+defaults:
+- _self_
+- actor: mlp
+
+seed: null
+torch_deterministic: false
+gpu_id: 0
+headless: true
+reset_on_failure: false
+reset_every_iteration: true
+reset_on_success: false
+eval_interval: 5
+eval_first: true
+checkpoint_interval: 10
+truncation_as_done: true
+
+base_policy:
+  wandb_id: null  # If starting with a base policy from a WandB run (typical)
+  wt_type: best_test_loss
+  wt_path: null  # If starting with a base policy stored on file 
+
+observation_type: image
+
+critic:
+  hidden_size: 256
+  num_layers: 2
+  activation: ReLU
+  last_layer_bias_const: 0.25
+  last_layer_std: 0.25
+  last_layer_activation: null
+
+init_logstd: -5.0
+
+total_timesteps: 500_000_000
+num_envs: 64
+num_minibatches: 1
+update_epochs: 10
+num_env_steps: 700
+data_collection_steps: ${eval:'${num_env_steps} // ${actor.action_horizon}'}
+
+env:
+  randomness: low
+  task: lift
+
+# Algorithm specific arguments
+gamma: 0.999
+gae_lambda: 0.95
+norm_adv: true
+normalize_reward: false
+clip_reward: 5.0
+clip_coef: 0.2
+clip_vloss: false
+ent_coef: 0.0
+vf_coef: 0.5
+max_grad_norm: 1.0
+bc_coef: 0.0
+kl_coef: 1.0
+learning_rate: 1e-4
+anneal_lr: false
+
+target_kl: 0.1
+n_iterations_train_only_value: 0
+
+# Calculate the batch size as the data collection steps times the number of environments
+batch_size: ${eval:'${data_collection_steps} * ${num_envs}'}
+minibatch_size: ${eval:'${batch_size} // ${num_minibatches}'}
+num_iterations: ${eval:'${total_timesteps} // ${batch_size}'}
+
+control:
+  controller: diffik  # diffik
+  control_mode: delta
+  act_rot_repr: rot_6d
+
+
+wandb:
+  entity: 1795581641-
+  project: mlp-ppo-dr-1
+  mode: online
+
+debug: false

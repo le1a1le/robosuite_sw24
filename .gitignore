@@ -1,0 +1,29 @@
+__pycache__/
+.nfs*
+*.pyc
+
+# IDE、系统
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# 日志、输出、临时文件
+*.log
+nohup.out
+MUJOCO_LOG.TXT
+outputs/
+ddp_log*.log
+
+isaacgym_preview_4/
+outputs/  
+r3m/
+docs/ 
+robosuite/demo_data/
+robosuite/furniture-bench/  
+robosuite/outputs/ 
+robosuite/src_BC/raw_data/  
+robosuite/wandb/
+robosuite/wandb_cache/
+robosuite/src_BC/data_download/
+robosuite/src_BC/eval/models_tough-lion-100_actor_chkpt_best_test_loss.pt     

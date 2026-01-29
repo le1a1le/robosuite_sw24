@@ -1,0 +1,55 @@
+actor_name: ${actor.name}
+
+defaults:
+  - _self_
+  - actor: attentionpool_diffusion
+  - vision_encoder: r3m
+  - early_stopper
+  - rollout: rollout
+  - training
+  - regularization
+  - data
+  - multitask: default
+
+
+hydra:
+  run:
+    dir: "${oc.env:RUN_OUTPUT_DIR,./outputs}/${now:%Y-%m-%d}/${now:%H-%M-%S.%f}"
+
+action_horizon: 8
+pred_horizon: 32
+obs_horizon: 1
+predict_past_actions: false
+parts_poses_in_robot_frame: false
+
+task: bimanual_peg_hole
+observation_type: image
+environment: sim
+demo_source: teleop
+randomness: low
+discount: 0.999
+demo_outcome: success
+
+control:
+  act_rot_repr: rot_6d
+  control_mode: delta # delta, pos, relative
+  controller: diffik  # diffik
+
+lr_scheduler:
+  name: cosine
+  warmup_steps: 10000
+  encoder_warmup_steps: 10000
+
+wandb:
+  project: ${data.task}-${data.environment}-${data.demo_source}-${data.randomness}
+  notes: null
+  mode: online
+  continue_run_id: null
+  name: null
+
+  watch_model: false
+
+  # Call the osh service not every epoch
+  osh_sync_interval: 25
+
+dryrun: false

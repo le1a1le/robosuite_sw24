@@ -1,0 +1,30 @@
+training:
+  gpu_id: 0
+  
+  actor_lr: 1e-4
+  encoder_lr: 1e-5
+  clip_grad_norm: 1
+  clip_sample: true
+  mixed_precision: false
+  
+  num_epochs: 1500
+  batch_size: 64
+  start_epoch: 0
+  steps_per_epoch: -1 # Set to -1 to do one pass over the dataset
+
+  load_checkpoint_run_id: null
+  
+  eval_every: 100 # 每隔 n 个 epoch 跑一次验证集
+  sample_every: 100 #每 n 个 epoch 进行一次采样评估
+  
+  model_save_dir: models
+  checkpoint_interval: 300 # 每50个epoch保存一次模型
+
+  store_best_test_loss_model: true
+  store_last_model: true
+  store_best_success_rate_model: true
+
+  ema:
+    use: true
+    decay: 0.999
+    switch: false

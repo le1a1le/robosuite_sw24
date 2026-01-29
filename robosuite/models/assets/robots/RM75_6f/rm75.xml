@@ -1,0 +1,98 @@
+<?xml version="1.0" ?>
+<mujoco model="rm75">
+  <compiler angle="radian"/>
+
+  <actuator>
+    <!-- torque actuators for all revolute joints (limits taken from URDF "effort") -->
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="joint1" name="torq_j1"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="joint2" name="torq_j2"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="joint3" name="torq_j3"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="joint4" name="torq_j4"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="joint5" name="torq_j5"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="joint6" name="torq_j6"/>
+    <motor ctrllimited="true" ctrlrange="-100 100" joint="joint7" name="torq_j7"/>
+  </actuator>
+
+  <asset>
+    <material name="white" specular="0.5" shininess="0.25" rgba="1 1 1 1"/>
+    <!-- Mesh files converted from URDF package:// paths. Place your STL/OBJ files under assets/meshes/RM75_6F/ -->
+    <mesh name="base_link" file="meshes/base_link.STL"/>
+    <mesh name="Link1" file="meshes/link1.STL"/>
+    <mesh name="Link2" file="meshes/link2.STL"/>
+    <mesh name="Link3" file="meshes/link3.STL"/>
+    <mesh name="Link4" file="meshes/link4.STL"/>
+    <mesh name="Link5" file="meshes/link5.STL"/>
+    <mesh name="Link6" file="meshes/link6.STL"/>
+    <mesh name="Link7" file="meshes/link7_6f.STL"/>
+  </asset>
+
+  <worldbody>
+    <body name="base" pos="0 0 0">
+      <!-- base link -->
+      <body name="base_link" pos="0 0 -0.13">
+        <inertial pos="0.00043296 3.5291e-05 0.059942" mass="0.84105" diaginertia="0.0017261 0.0017099 0.00090402"/>
+        <geom mesh="base_link" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+        <!-- Link1 (joint1) -->
+        <!-- URDF joint1 origin: xyz="0 0 0.2405" rpy="-1.5708 0 0"  -->
+        <body name="Link1" pos="0 0 0.2405" quat="0.7071054825 -0.7071080799 0 0">
+          <inertial pos="-2.1376e-07 0.025186 -0.021108" mass="0.59356" diaginertia="0.0012661 0.00056135 0.0011817"/>
+          <joint name="joint1" axis="0 -1 0" limited="true" range="-3.107 3.107" damping="0.2" frictionloss="0.02"/>
+          <geom mesh="Link1" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+          <!-- Link2 (joint2) -->
+          <!-- URDF joint2 origin: xyz="0 0 0" rpy="1.5708 0 0" -->
+          <body name="Link2" pos="0 0 0" quat="0.7071054825 0.7071080799 0 0">
+            <inertial pos="4.1111e-07 0.011078 0.076129" mass="0.43285" diaginertia="0.0012584 0.0012225 0.00031747"/>
+            <joint name="joint2" axis="0 1 0" limited="true" range="-2.269 2.269" damping="0.2" frictionloss="0.02"/>
+            <geom mesh="Link2" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+            <!-- Link3 (joint3) -->
+            <!-- URDF joint3 origin: xyz="0 0 0.256" rpy="-1.5708 0 0" -->
+            <body name="Link3" pos="0 0 0.256" quat="0.7071054825 -0.7071080799 0 0">
+              <inertial pos="-4.7932e-07 0.027347 -0.023544" mass="0.43132" diaginertia="0.00079433 0.00031507 0.00073037"/>
+              <joint name="joint3" axis="0 -1 0" limited="true" range="-3.107 3.107" damping="0.2" frictionloss="0.02"/>
+              <geom mesh="Link3" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+              <!-- Link4 (joint4) -->
+              <!-- URDF joint4 origin: xyz="0 0 0" rpy="1.5708 0 0" -->
+              <body name="Link4" pos="0 0 0" quat="0.7071054825 0.7071080799 0 0">
+                <inertial pos="5.0444e-06 0.010569 0.059593" mass="0.28963" diaginertia="0.00063737 0.00061418 0.00015648"/>
+                <joint name="joint4" axis="0 1 0" limited="true" range="-2.356 2.356" damping="0.2" frictionloss="0.02"/>
+                <geom mesh="Link4" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                <!-- Link5 (joint5) -->
+                <!-- URDF joint5 origin: xyz="0 0 0.21" rpy="-1.5708 0 0" -->
+                <body name="Link5" pos="0 0 0.21" quat="0.7071054825 -0.7071080799 0 0">
+                  <inertial pos="1.1466e-06 0.021541 -0.018041" mass="0.23941" diaginertia="0.00028594 0.00011989 0.00026273"/>
+                  <joint name="joint5" axis="0 -1 0" limited="true" range="-3.107 3.107" damping="0.2" frictionloss="0.02"/>
+                  <geom mesh="Link5" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                  <!-- Link6 (joint6) -->
+                  <!-- URDF joint6 origin: xyz="0 0 0" rpy="1.5708 0 0" -->
+                  <body name="Link6" pos="0 0 0" quat="0.7071054825 0.7071080799 0 0">
+                    <inertial pos="4.5754e-06 0.0073681 0.059382" mass="0.21879" diaginertia="0.00035053 0.00033447 0.00010492"/>
+                    <joint name="joint6" axis="0 1 0" limited="true" range="-2.234 2.234" damping="0.1" frictionloss="0.01"/>
+                    <geom mesh="Link6" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+
+                    <!-- Link7 / end effector (joint7) -->
+                    <!-- URDF joint7 origin: xyz="0 0 0.1725" rpy="0 0 0" -->
+                    <body name="Link7" pos="0 0 0.1725" quat="1 0 0 0">
+                      <inertial pos="0.00032231 -0.0001782 -0.028676" mass="0.14433" diaginertia="3.6119e-05 3.4626e-05 6.1463e-05"/>
+                      <joint name="joint7" axis="0 0 1" limited="true" range="-6.283 6.283" damping="0.1" frictionloss="0.01"/>
+                      <geom mesh="Link7" type="mesh" contype="1" conaffinity="1" material="white" group="1"/>
+                      <body name="right_hand" pos="0 0 0" quat="0 0 0 1">
+                      <!-- place for end-effector camera / sites if needed -->
+                      <site name="right_center" pos="0 0 0" size="0.01" rgba="0 1 0 1"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

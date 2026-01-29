@@ -1,0 +1,12 @@
+rollouts: true
+every: 1 #epoch是training.eval_every的倍数&& 验证损失<0.1 && s是rollout.every的倍数 ：才触发rollout
+loss_threshold: 0.1
+max_steps: 500
+num_envs: 1
+count: 20 # ；决定成功率估计的方差
+save_rollouts: false
+save_failures: false
+randomness: ${randomness}
+task: ${task}
+n_parts_assemble: null
+parts_poses_in_robot_frame: ${parts_poses_in_robot_frame}

@@ -1,0 +1,305 @@
+<mujoco model="dual_ur5e">
+    <compiler angle="radian"  autolimits="true" eulerseq="zyx"/>
+
+    <option integrator="implicitfast"/>
+
+    <default>
+        <default class="ur5e">
+           
+            <default class="collision">
+                <geom type="capsule" group="0"/>
+                <default class="eef_collision">
+                    <geom type="cylinder"/>
+                </default>
+            </default>
+            <joint axis="0 1 0" range="-6.28319 6.28319"/>
+            <default class="joint_limited">
+                <joint range="-3.1415 3.1415"/>
+            </default>
+            <default class="position">
+                <position ctrlrange="-6.2831 6.2831" kp="2000" kv="100" forcerange="-150 150"/>
+                <default class="position_limited">
+                    <position ctrlrange="-3.1415 3.1415"/>
+                </default>
+                <default class="position_small">
+                    <position kp="500" kv="25" forcerange="-28 28"/>
+                </default>
+            </default>
+        </default>
+    </default>
+
+    <asset>
+        <material name="black" rgba="0.033 0.033 0.033 1"/>
+        <material name="jointgray" rgba="0.278 0.278 0.278 1"/>
+        <material name="linkgray" rgba="0.82 0.82 0.82 1"/>
+        <material name="urblue" rgba="0.49 0.678 0.8 1"/>
+        <material name="base_green" rgba="0.066667 0.6 0.29804 1"/>
+        <material name="head_yellow" rgba="0.89804 0.82745 0.11765 1"/>
+        <material name="white" rgba="1 1 1 1"/>
+
+        <material name="Black" specular="0.5" shininess="0.25" rgba="0.033102 0.033102 0.033102 1.000000"/>
+        <material name="JointGrey" specular="0.5" shininess="0.25" rgba="0.278431 0.278431 0.278431 1.000000"/>
+        <material name="LinkGrey" specular="0.5" shininess="0.25" rgba="0.820392 0.820392 0.820392 1.000000"/>
+        <material name="URBlue" specular="0.5" shininess="0.25" rgba="0.490196 0.678431 0.800000 1.000000"/>
+        <!-- base material and mesh -->
+        <mesh name="base_vis_0" file="obj_meshes/base_vis/base_vis_0.obj"/>
+        <mesh name="base_vis_1" file="obj_meshes/base_vis/base_vis_1.obj"/>
+        <!-- forearm mesh -->
+        <mesh name="forearm_vis_0" file="obj_meshes/forearm_vis/forearm_vis_0.obj"/>
+        <mesh name="forearm_vis_1" file="obj_meshes/forearm_vis/forearm_vis_1.obj"/>
+        <mesh name="forearm_vis_2" file="obj_meshes/forearm_vis/forearm_vis_2.obj"/>
+        <mesh name="forearm_vis_3" file="obj_meshes/forearm_vis/forearm_vis_3.obj"/>
+        <!-- shoulder material and mesh -->
+        <mesh name="shoulder_vis_0" file="obj_meshes/shoulder_vis/shoulder_vis_0.obj"/>
+        <mesh name="shoulder_vis_1" file="obj_meshes/shoulder_vis/shoulder_vis_1.obj"/>
+        <mesh name="shoulder_vis_2" file="obj_meshes/shoulder_vis/shoulder_vis_2.obj"/>
+        <!-- upperarm material and mesh -->
+        <mesh name="upperarm_vis_0" file="obj_meshes/upperarm_vis/upperarm_vis_0.obj"/>
+        <mesh name="upperarm_vis_1" file="obj_meshes/upperarm_vis/upperarm_vis_1.obj"/>
+        <mesh name="upperarm_vis_2" file="obj_meshes/upperarm_vis/upperarm_vis_2.obj"/>
+        <mesh name="upperarm_vis_3" file="obj_meshes/upperarm_vis/upperarm_vis_3.obj"/>
+        <!-- wrist1 material and mesh -->
+        <mesh name="wrist1_vis_0" file="obj_meshes/wrist1_vis/wrist1_vis_0.obj"/>
+        <mesh name="wrist1_vis_1" file="obj_meshes/wrist1_vis/wrist1_vis_1.obj"/>
+        <mesh name="wrist1_vis_2" file="obj_meshes/wrist1_vis/wrist1_vis_2.obj"/>
+        <!-- wrist2 material and mesh -->
+        <mesh name="wrist2_vis_0" file="obj_meshes/wrist2_vis/wrist2_vis_0.obj"/>
+        <mesh name="wrist2_vis_1" file="obj_meshes/wrist2_vis/wrist2_vis_1.obj"/>
+        <mesh name="wrist2_vis_2" file="obj_meshes/wrist2_vis/wrist2_vis_2.obj"/>
+        <!-- wrist3 material and mesh -->
+        <mesh name="wrist3_vis" file="obj_meshes/wrist3_vis/wrist3_vis.obj"/>
+        <mesh name="base" file="meshes/base.stl"/>
+        <mesh name="shoulder" file="meshes/shoulder.stl"/>
+        <mesh name="upperarm" file="meshes/upperarm.stl"/>
+        <mesh name="forearm" file="meshes/forearm.stl"/>
+        <mesh name="wrist1" file="meshes/wrist1.stl"/>
+        <mesh name="wrist2" file="meshes/wrist2.stl"/>
+        <mesh name="wrist3" file="meshes/wrist3.stl"/>
+        <mesh name = "base_link" file="assets/base_link.STL"/>
+        <mesh name = "body_link" file="assets/body_link.STL"/>
+        <mesh name = "bozi_link" file="assets/bozi_link.STL"/>
+        <mesh name = "head_link" file="assets/head_link.STL"/>
+        <mesh name = "camera_fixed_link" file="assets/camera_fixed_link.STL"/>
+
+    </asset>
+
+    <worldbody>
+        <light diffuse=".5 .5 .5" pos="0 0 4" dir="0 0 -1"/>
+        <!-- <geom name="floor" type="plane" size="3 3 0.1" rgba=".9 .9 .9 1"/> -->
+        
+
+                <!-- Body躯干 (连接到world) -->
+        <body name="body_base_link" pos="0.6 0 0.78" quat="0.70710678 0 0 -0.70710678 ">
+            <inertial pos="-1.72E-06 -0.00094189 0.44814" mass="5.3997" diaginertia="0.18584 0.24302 0.069032"/>
+            <geom type="mesh" mesh="body_link" material="white" contype="4" conaffinity="4" group="1"/>
+            
+            <!-- Base底盘 (连接到world) -->
+            <body name="base_link" pos="0  0.36 -0.78" quat="1 0 0 0">
+                <inertial pos="-1.4069E-17 0 0.40258" mass="400.99" diaginertia="46.843 31.456 38.411"/>
+                <geom name = "base_link_col" type="mesh" mesh="base_link" material="base_green"  contype="1" conaffinity="65535" group="1"/>
+                <geom name = "base_link_vis" type="mesh" mesh="base_link" material="base_green"  contype="0" conaffinity="0" group="1"/>
+            </body>
+            
+            <!-- Bozi link (连接到body_base_link) -->
+            <body name="bozi_link" pos="-0.0468 -0.045 0.91925" quat="0.5 0.5 -0.5 -0.5">
+                <inertial pos="-0.02368 -0.062099 -0.0468" mass="0.5717" diaginertia="0.0043319 0.00074141 0.0044017"/>
+                <geom type="mesh" mesh="bozi_link" material="base_green" contype="4" conaffinity="4" group="1"/>
+                
+                <!-- Head头部 (连接到bozi_link) -->
+                <body name="head_link" pos="0 0 0" quat="0.99875 0 0 0.05">
+                    <inertial pos="0.10509 0.0025699 -0.046837" mass="2.8418" diaginertia="0.02624 0.016373 0.011367"/>
+                    <geom type="mesh" mesh="head_link" material="head_yellow" contype="4" conaffinity="4" group="1"/>
+                    
+                    <!-- Camera fixed link --> 
+                    <body name="camera_fixed_link" pos="0.10034 0.16948 -0.0168" quat="0.3535339 -0.3535339 0.61237244 -0.61237244">
+                        <inertial pos="0.00017347 0.027417 0.04176" mass="0.057939" diaginertia="3.4645E-05 6.3455E-06 3.348E-05"/>
+                        <geom type="mesh" mesh="camera_fixed_link" material="base_green" contype="4" conaffinity="4" group="1"/>
+                    </body>
+                </body>
+            </body>
+
+                       <!-- Body right base (右臂安装点) -->
+            <body name="body_right_base_link" pos="-0.17475 0 0.64111" quat="0.5 0 -0.5 0.7071">
+                <inertial pos="1.446E-05 0.063848 -0.00090827" mass="0.65565" diaginertia="0.0011999 0.001589 0.001245"/>
+                <body name ="right_correct_link" pos="0 0 0" quat="0.2707 -0.2707 0.6535 0.6530">
+                    <inertial pos="1.446E-05 0.063848 -0.00090827" mass="0.65565" diaginertia="0.0011999 0.001589 0.001245"/>
+                  
+                   
+                          <!-- Right Arm -->
+                    <body name="right_robot_base" pos="0 0 0">
+                        <site name="right_center" pos="0 0 0" size="0.01" rgba="1 0.3 0.3 1" group="2"/>
+                        <geom mesh="base_vis_0" material="Black" type="mesh" contype="0" conaffinity="0" group="1"/>
+                        <geom mesh="base_vis_1" material="JointGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                        <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="base" name="right_base_col"/>
+                        <body name="right_shoulder_link" pos="0 0 0.163">
+                        <inertial pos="0 0 0" mass="3.7" diaginertia="0.0102675 0.0102675 0.00666"/>
+                        <joint name="right_shoulder_pan_joint" pos="0 0 0" axis="0 0 1" limited="true" range="-6.28319 6.28319" damping="0.001" frictionloss="0.01"/>
+                        <geom mesh="shoulder_vis_0" material="URBlue" type="mesh" contype="0" conaffinity="0" group="1"/>
+                        <geom mesh="shoulder_vis_1" material="Black" type="mesh" contype="0" conaffinity="0" group="1"/>
+                        <geom mesh="shoulder_vis_2" material="JointGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                        <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="shoulder" name="right_shoulder_col"/>
+                        <body name="right_upper_arm_link" pos="0 0.138 0" quat="0.707107 0 0.707107 0">
+                            <inertial pos="0 0 0.2125" mass="8.393" diaginertia="0.133886 0.133886 0.0151074"/>
+                            <joint name="right_shoulder_lift_joint" pos="0 0 0" axis="0 1 0" limited="true" range="-6.28319 6.28319" damping="0.001" frictionloss="0.01"/>
+                            <geom mesh="upperarm_vis_0" material="LinkGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom mesh="upperarm_vis_1" material="Black" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom mesh="upperarm_vis_2" material="JointGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom mesh="upperarm_vis_3" material="URBlue" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="upperarm" name="right_upperarm_col"/>
+                            <body name="right_forearm_link" pos="0 -0.131 0.425">
+                            <inertial pos="0 0 0.196" mass="2.275" diaginertia="0.0311796 0.0311796 0.004095"/>
+                            <joint name="right_elbow_joint" pos="0 0 0" axis="0 1 0" limited="true" range="-3.14159 3.14159" damping="0.001" frictionloss="0.01"/>
+                            <geom mesh="forearm_vis_0" material="URBlue" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom mesh="forearm_vis_1" material="LinkGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom mesh="forearm_vis_2" material="Black" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom mesh="forearm_vis_3" material="JointGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="forearm" name="right_forearm_col"/>
+                            <body name="right_wrist_1_link" pos="0 0 0.392" quat="0.707107 0 0.707107 0">
+                                <inertial pos="0 0.127 0" mass="1.219" diaginertia="0.0025599 0.0025599 0.0021942"/>
+                                <joint name="right_wrist_1_joint" pos="0 0 0" axis="0 1 0" limited="true" range="-6.28319 6.28319" damping="0.001" frictionloss="0.01"/>
+                                <geom mesh="wrist1_vis_0" material="Black" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                <geom mesh="wrist1_vis_1" material="URBlue" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                <geom mesh="wrist1_vis_2" material="JointGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="wrist1" name="right_wrist1_col"/>
+                                <body name="right_wrist_2_link" pos="0 0.127 0">
+                                <inertial pos="0 0 0.1" mass="1.219" diaginertia="0.0025599 0.0025599 0.0021942"/>
+                                <joint name="right_wrist_2_joint" pos="0 0 0" axis="0 0 1" limited="true" range="-6.28319 6.28319" damping="0.001" frictionloss="0.01"/>
+                                <geom mesh="wrist2_vis_0" material="Black" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                <geom mesh="wrist2_vis_1" material="URBlue" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                <geom mesh="wrist2_vis_2" material="JointGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="wrist2" name="right_wrist2_col"/>
+                                <body name="right_wrist_3_link" pos="0 0 0.1">
+                                    <inertial pos="0 0.0771683 0" quat="0.707107 0 0 0.707107" mass="0.1889" diaginertia="0.000132134 9.90863e-05 9.90863e-05"/>
+                                    <joint name="right_wrist_3_joint" pos="0 0 0" axis="0 1 0" limited="true" range="-6.28319 6.28319" damping="0.001" frictionloss="0.01"/>
+                                    <geom material="LinkGrey" mesh="wrist3_vis" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                    <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="wrist3" name="right_wrist3_col"/>
+                                    <geom size="0.005 0.005 0.005" pos="0 0.09 0" quat="0.707107 0 0 0.707107" type="box" name="right_wrist3_col2"/>
+                                    <body name="right_hand" pos="0 0.098 0" quat="0.707 -0.707 0 0">
+                                    <!-- This camera points out from the eef. -->
+                                     <camera name="right_wrist_view" pos=" 0 -0.09  0" quat="0 0.707107 0.707107 0" fovy="75"/>
+                                    <!-- To add gripper -->
+                                    </body>
+                                </body>
+                                </body>
+                            </body>
+                            </body>
+                        </body>
+                        </body>
+                    </body>
+
+
+                    </body>
+                </body>
+           
+            
+                    <!-- Body left base (左臂安装点) -->
+            <body name="body_left_base_link" pos="0.18182 0 0.63404" quat="0.5 0 0.5 -0.7071">
+                <inertial pos="1.446E-05 0.053848 -0.00090827" mass="0.65565" diaginertia="0.0011999 0.001589 0.001245"/>
+                <body name="left_correct_link" pos="0 0 0" quat="0.2707 -0.2707 -0.6535 -0.6530">
+                    <inertial pos="1.446E-05 0.053848 -0.00090827" mass="0.65565" diaginertia="0.0011999 0.001589 0.001245"/>
+                   
+                
+                    <!-- Left Arm -->
+                    <body name="left_robot_base" pos="0 0 0">
+                        <site name="left_center" pos="0 0 0" size="0.01" rgba="1 0.3 0.3 1" group="2"/>
+                        <geom mesh="base_vis_0" material="Black" type="mesh" contype="0" conaffinity="0" group="1"/>
+                        <geom mesh="base_vis_1" material="JointGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                        <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="base" name="left_base_col"/>
+                        <body name="left_shoulder_link" pos="0 0 0.163">
+                        <inertial pos="0 0 0" mass="3.7" diaginertia="0.0102675 0.0102675 0.00666"/>
+                        <joint name="left_shoulder_pan_joint" pos="0 0 0" axis="0 0 1" limited="true" range="-6.28319 6.28319" damping="0.001" frictionloss="0.01"/>
+                        <geom mesh="shoulder_vis_0" material="URBlue" type="mesh" contype="0" conaffinity="0" group="1"/>
+                        <geom mesh="shoulder_vis_1" material="Black" type="mesh" contype="0" conaffinity="0" group="1"/>
+                        <geom mesh="shoulder_vis_2" material="JointGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                        <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="shoulder" name="left_shoulder_col"/>
+                        <body name="left_upper_arm_link" pos="0 0.138 0" quat="0.707107 0 0.707107 0">
+                            <inertial pos="0 0 0.2125" mass="8.393" diaginertia="0.133886 0.133886 0.0151074"/>
+                            <joint name="left_shoulder_lift_joint" pos="0 0 0" axis="0 1 0" limited="true" range="-6.28319 6.28319" damping="0.001" frictionloss="0.01"/>
+                            <geom mesh="upperarm_vis_0" material="LinkGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom mesh="upperarm_vis_1" material="Black" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom mesh="upperarm_vis_2" material="JointGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom mesh="upperarm_vis_3" material="URBlue" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="upperarm" name="left_upperarm_col"/>
+                            <body name="left_forearm_link" pos="0 -0.131 0.425">
+                            <inertial pos="0 0 0.196" mass="2.275" diaginertia="0.0311796 0.0311796 0.004095"/>
+                            <joint name="left_elbow_joint" pos="0 0 0" axis="0 1 0" limited="true" range="-3.14159 3.14159" damping="0.001" frictionloss="0.01"/>
+                            <geom mesh="forearm_vis_0" material="URBlue" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom mesh="forearm_vis_1" material="LinkGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom mesh="forearm_vis_2" material="Black" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom mesh="forearm_vis_3" material="JointGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                            <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="forearm" name="left_forearm_col"/>
+                            <body name="left_wrist_1_link" pos="0 0 0.392" quat="0.707107 0 0.707107 0">
+                                <inertial pos="0 0.127 0" mass="1.219" diaginertia="0.0025599 0.0025599 0.0021942"/>
+                                <joint name="left_wrist_1_joint" pos="0 0 0" axis="0 1 0" limited="true" range="-6.28319 6.28319" damping="0.001" frictionloss="0.01"/>
+                                <geom mesh="wrist1_vis_0" material="Black" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                <geom mesh="wrist1_vis_1" material="URBlue" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                <geom mesh="wrist1_vis_2" material="JointGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="wrist1" name="left_wrist1_col"/>
+                                <body name="left_wrist_2_link" pos="0 0.127 0">
+                                <inertial pos="0 0 0.1" mass="1.219" diaginertia="0.0025599 0.0025599 0.0021942"/>
+                                <joint name="left_wrist_2_joint" pos="0 0 0" axis="0 0 1" limited="true" range="-6.28319 6.28319" damping="0.001" frictionloss="0.01"/>
+                                <geom mesh="wrist2_vis_0" material="Black" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                <geom mesh="wrist2_vis_1" material="URBlue" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                <geom mesh="wrist2_vis_2" material="JointGrey" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="wrist2" name="left_wrist2_col"/>
+                                <body name="left_wrist_3_link" pos="0 0 0.1">
+                                    <inertial pos="0 0.0771683 0" quat="0.707107 0 0 0.707107" mass="0.1889" diaginertia="0.000132134 9.90863e-05 9.90863e-05"/>
+                                    <joint name="left_wrist_3_joint" pos="0 0 0" axis="0 1 0" limited="true" range="-6.28319 6.28319" damping="0.001" frictionloss="0.01"/>
+                                    <geom material="LinkGrey" mesh="wrist3_vis" type="mesh" contype="0" conaffinity="0" group="1"/>
+                                    <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="wrist3" name="left_wrist3_col"/>
+                                    <geom size="0.005 0.005 0.005" pos="0 0.09 0" quat="0.707107 0 0 0.707107" type="box" name="left_wrist3_col2"/>
+                                    <body name="left_hand" pos="0 0.098 0" quat="0.707 -0.707 0 0">
+                                    <!-- This camera points out from the eef. -->
+                                    <camera name="left_wrist_view" pos="0 0.09  0" quat="0 0.707107 0.707107 0" fovy="75"/>
+                                    <!-- To add gripper -->
+                                    </body>
+                                </body>
+                                </body>
+                            </body>
+                            </body>
+                        </body>
+                        </body>
+                </body>
+
+                </body>
+            </body>
+
+        </body>
+ 
+ 
+
+
+    </worldbody>
+
+    <actuator>
+        <!-- Left Arm Actuators -->
+        <!-- <position class="position" name="left_shoulder_pan_joint" joint="left_shoulder_pan_joint"/>
+        <position class="position" name="left_shoulder_lift_joint" joint="left_shoulder_lift_joint"/>
+        <position class="position_limited" name="left_elbow_joint" joint="left_elbow_joint"/>
+        <position class="position_small" name="left_wrist_1_joint" joint="left_wrist_1_joint"/>
+        <position class="position_small" name="left_wrist_2_joint" joint="left_wrist_2_joint"/>
+        <position class="position_small" name="left_wrist_3_joint" joint="left_wrist_3_joint"/> -->
+        <!-- Right Arm Actuators -->
+        <!-- <position class="position" name="right_shoulder_pan_joint" joint="right_shoulder_pan_joint"/>
+        <position class="position" name="right_shoulder_lift_joint" joint="right_shoulder_lift_joint"/>
+        <position class="position_limited" name="right_elbow_joint" joint="right_elbow_joint"/>
+        <position class="position_small" name="right_wrist_1_joint" joint="right_wrist_1_joint"/>
+        <position class="position_small" name="right_wrist_2_joint" joint="right_wrist_2_joint"/>
+        <position class="position_small" name="right_wrist_3_joint" joint="right_wrist_3_joint"/> -->
+
+        <motor ctrllimited="true" ctrlrange="-150.0 150.0" joint="right_shoulder_pan_joint" name="torq_j7"/>
+        <motor ctrllimited="true" ctrlrange="-150.0 150.0" joint="right_shoulder_lift_joint" name="torq_j8"/>
+        <motor ctrllimited="true" ctrlrange="-150.0 150.0" joint="right_elbow_joint" name="torq_j9"/>
+        <motor ctrllimited="true" ctrlrange="-28.0 28.0" joint="right_wrist_1_joint" name="torq_j10"/>
+        <motor ctrllimited="true" ctrlrange="-28.0 28.0" joint="right_wrist_2_joint" name="torq_j11"/>
+        <motor ctrllimited="true" ctrlrange="-28.0 28.0" joint="right_wrist_3_joint" name="torq_j12"/>
+        <motor ctrllimited="true" ctrlrange="-150.0 150.0" joint="left_shoulder_pan_joint" name="torq_j1"/>
+        <motor ctrllimited="true" ctrlrange="-150.0 150.0" joint="left_shoulder_lift_joint" name="torq_j2"/>
+        <motor ctrllimited="true" ctrlrange="-150.0 150.0" joint="left_elbow_joint" name="torq_j3"/>
+        <motor ctrllimited="true" ctrlrange="-28.0 28.0" joint="left_wrist_1_joint" name="torq_j4"/>
+        <motor ctrllimited="true" ctrlrange="-28.0 28.0" joint="left_wrist_2_joint" name="torq_j5"/>
+        <motor ctrllimited="true" ctrlrange="-28.0 28.0" joint="left_wrist_3_joint" name="torq_j6"/>
+    </actuator>
+
+
+</mujoco>
